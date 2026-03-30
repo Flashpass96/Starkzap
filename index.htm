@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starkzap Payment</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:wght@400;600&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <div id="screen-create" class="screen active">
+      <h2>Starkzap Payment Link</h2>
+      <p class="sub">Powered by Starkzap</p>
+
+      <input type="number" id="amount" placeholder="$ 0.00">
+      <input type="text" id="note" placeholder="What's this for?">
+
+      <button class="primary" onclick="generateLink()">Generate Link</button>
+    </div>
+
+    <!--Link-->
+    <div id="screen-link" class="screen">
+      <div class="check">✓</div>
+      <h2>Link Created</h2>
+
+      <div class="card" id="paymentLink"></div>
+
+      <div id="qr"></div>
+
+      <button onclick="copyLink()">Copy Link</button>
+      <p id="copyMsg" class="hidden">Copied</p>
+
+      <button onclick="shareLink()">Share</button>
+
+      <button class="primary" onclick="goToPay()">Open Payment Page</button>
+    </div>
+
+    <!--PAY-->
+    <div id="screen-pay" class="screen">
+      <h3>You're Paying</h3>
+      <h1 id="payAmount"></h1>
+      <p id="payNote"></p>
+      <p class="sub">Fast, secure Payments powered by Starkzap</p>
+
+      <button onclick="connectWallet()">Connect Wallet</button>
+      <button class="primary" onclick="payNow(event)">Pay with Starkzap</button>
+    </div>
+
+    <!--SUCCESS-->
+    <div id="screen-success" class="screen">
+      <div class="check">✓</div>
+      <h2>Payment Successful</h2>
+      <p id="successText"></p>
+
+      <button onclick="resetApp()" class="primary">Done</button>
+    </div>
+
+  </div>
+
+  
+  <script src="https://unpkg.com/starknet@5.24.3/dist/starknet.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+body{
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.app {
+  width: 340px;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+  animation: fade 0.4s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fade {
+  from{
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+to {
+  opacity: 1;
+  transform: translateY(0);
+}
+}
+
+input {
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+  background: #020617;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus{
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+}
+
+button{
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  background: #1f2937;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: linear-gradient(135deg, #d4af37, #facc15);
+  color: black;
+  font-weight: 600;
+}
+
+.card {
+  padding: 15px;
+  background: #020617;
+  border-radius: 12px;
+  word-break: break-all;
+  border: 1px solid #1f2937;
+}
+
+.check {
+  width: 60px;
+  height: 60px;
+  background: #22c55e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin: 0 auto;
+}
+
+#qr {
+  margin: 10px auto;
+}
+
+.sub {
+  color: #9ca3af;
+  font-size: 14px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 32px;
+  text-align: center;
+}
+
+h2,h3 {
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+#copyMsg {
+  text-align: center;
+  color: #22c55e;
+}
